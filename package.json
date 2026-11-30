@@ -10,14 +10,14 @@
     "entities": "^9.0.0",
     "lightningcss": "^1.33.0",
     "svgo": "^4.1.0",
-    "terser": "^5.51.2"
+    "terser": "^5.51.4"
   },
   "description": "Highly effective, super-configurable, well-tested web page minifier (enhanced successor to HTML Minifier)",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@swc/core": "^1.16.22",
     "@types/node": "^26.6.6",
-    "eslint": "^10.14.0",
+    "eslint": "^10.15.0",
     "globals": "^17.14.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
