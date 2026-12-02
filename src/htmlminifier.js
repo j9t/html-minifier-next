@@ -11,6 +11,7 @@ import {
   RE_LINE_BREAK_CR,
   RE_ESCAPE_LT,
   RE_ESCAPE_LT_RAW_TEXT,
+  RE_STYLE_END,
   RE_HTML_ENCODING,
   RE_WS_START,
   RE_WS_END,
@@ -2675,6 +2676,10 @@ async function minifyHTML(value, options, partialMarkup) {
         }
         if (needsMinifyCSS) {
           text = await options.minifyCSS(text, undefined, options.cssContext);
+          // Minified CSS may hold what its escapes spelled, which must not end the element; `\3c `
+          // reads as `<` in strings and URLs, where alone it can be (custom minifiers may return
+          // other than strings)
+          if (!foreign && typeof text === 'string') text = text.replace(RE_STYLE_END, '\\3c ');
         }
         charsFinalize(text);
       })();

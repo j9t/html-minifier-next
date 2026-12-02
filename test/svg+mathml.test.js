@@ -629,6 +629,23 @@ describe('SVG and MathML', () => {
     }
   });
 
+  test('Keeps escaped `<` and `]]>` in SVG `style` content from reading as markup', async () => {
+    // HTML-escaped and CSS-escaped alike
+    for (const css of ['a::before{content:"]]&gt;&lt;img>"}', 'a::before{content:"\\5d\\5d\\3e \\3c img>"}']) {
+      assert.strictEqual(
+        await minify(`<svg><style>${css}</style></svg>`, { minifySVG: true, minifyCSS: true }),
+        '<svg><style>a:before{content:&quot;]]&gt;&lt;img&gt;&quot;}</style></svg>',
+        css
+      );
+      // Without SVGO, a decoded `<` is escaped as HTML would otherwise read it as markup
+      assert.strictEqual(
+        await minify(`<svg><style>${css}</style></svg>`, { minifyCSS: true }),
+        '<svg><style>a:before{content:"]]>&lt;img>"}</style></svg>',
+        css
+      );
+    }
+  });
+
   test('Minifies SVG `script` and `style` content as HTML reads it', async () => {
     const options = { minifyJS: true, minifyCSS: true, continueOnMinifyError: false };
     assert.strictEqual(
