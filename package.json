@@ -16,11 +16,11 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@swc/core": "^1.16.22",
-    "@types/node": "^26.6.6",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   },
   "engines": {
     "node": ">=22.13"
@@ -94,5 +94,5 @@
   },
   "type": "module",
   "types": "dist/types/htmlminifier.d.ts",
-  "version": "9.1.2"
+  "version": "9.1.3"
 }

@@ -90,6 +90,21 @@ const pluginNamespacesHTML = {
   })
 };
 
+// SVGO writes CDATA sections as they are, so one that holds a `]]>` (from a style sheet’s
+// strings) is written as text instead
+const pluginCDATAEnd = {
+  name: 'escapeCDATAEnd',
+  fn: () => ({
+    cdata: {
+      enter: (/** @type {{type: string, value: string}} */ node) => {
+        if (node.value.includes(']]>')) {
+          node.type = 'text';
+        }
+      }
+    }
+  })
+};
+
 /** @param {ProcessedOptions} options */
 function shouldMinifyInnerHTML(options) {
   return Boolean(
@@ -737,9 +752,10 @@ const processOptions = (inputOptions, { getLightningCSS, getTerser, getSwc, getS
         try {
           return await cachedMinify(svgMinifyCache, svgKey, async () => {
             const optimize = await getSvgo();
-            const result = optimize(svgInput, removeNamespaces
-              ? { ...svgoOptions, plugins: [...svgoOptions.plugins, pluginNamespacesHTML] }
-              : svgoOptions);
+            const plugins = removeNamespaces
+              ? [...svgoOptions.plugins, pluginNamespacesHTML, pluginCDATAEnd]
+              : [...svgoOptions.plugins, pluginCDATAEnd];
+            const result = optimize(svgInput, { ...svgoOptions, plugins });
             let data = result.data;
             // The root’s declaration was added for SVGO, unless all of them go
             if (removeNamespaces) {

@@ -40,6 +40,8 @@ const RE_ESCAPE_LT_RAW_TEXT = /** @type {Record<string, RegExp>} */ (Object.assi
   textarea: /<(?=\/textarea[\s/>])/gi,
   title: /<(?=\/title[\s/>])/gi
 }));
+// The `<` of a `style` end tag in CSS, which only decoded escapes can have put there
+const RE_STYLE_END = /<(?=\/style[\s/>])/gi;
 // Encodings that make an `annotation-xml` element hold HTML rather than MathML
 // https://html.spec.whatwg.org/multipage/parsing.html#html-integration-point
 const RE_HTML_ENCODING = /^(text\/html|application\/xhtml\+xml)$/i;
@@ -434,6 +436,7 @@ export {
   RE_ESCAPE_LT,
   RE_BASE_ELEMENT,
   RE_ESCAPE_LT_RAW_TEXT,
+  RE_STYLE_END,
   RE_XML_ESCAPE_TEXT,
   RE_XML_ESCAPE_ATTR,
   RE_HTML_ENCODING,

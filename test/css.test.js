@@ -142,6 +142,19 @@ describe('CSS', () => {
     assert.ok(result.includes('screen'), 'Media type should be preserved');
   });
 
+  test('Keeps CSS-escaped `</style` from ending `style` elements', async () => {
+    const cases = [
+      ['a::before{content:"\\3c /style>\\3c script>x()\\3c /script>"}', 'a:before{content:"\\3c /style><script>x()</script>"}'],
+      [':root{--x:"\\3c /StYlE >"}', ':root{--x:"\\3c /StYlE >"}'],
+      ['a{background:url("\\3c /style>")}', 'a{background:url(\\3c /style>)}'],
+      // Only an end tag ends the element
+      ['a::before{content:"\\3c /styles"}', 'a:before{content:"</styles"}']
+    ];
+    for (const [css, minified] of cases) {
+      assert.strictEqual(await minify(`<style>${css}</style><p>x`, { minifyCSS: true }), `<style>${minified}</style><p>x`, css);
+    }
+  });
+
   test('Removes invalid and empty CSS in `style` attributes', async () => {
     let input, output;
 
