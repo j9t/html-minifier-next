@@ -1800,6 +1800,7 @@ describe('HTML', () => {
     input = '<script type=" ">alert(1)</script>';
     assert.strictEqual(await minify(input, { removeDefaultTypeAttributes: false }), input);
     assert.strictEqual(await minify(input, { removeDefaultTypeAttributes: true }), input);
+    assert.strictEqual(await minify(input, { collapseAttributeWhitespace: true }), input);
 
     input = '<script type="text/vbscript">MsgBox("foo bar")</script>';
     output = '<script type="text/vbscript">MsgBox("foo bar")</script>';

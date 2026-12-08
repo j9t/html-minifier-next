@@ -669,6 +669,12 @@ function dedupeClassNames(value) {
 function cleanAttributeValue(tag, attrName, attrValue, options, attrs, minifyHTMLSelf, markers = [], attrNameOut = attrName) {
   const isEventAttr = isEventAttribute(attrName, options, attrNameOut);
 
+  if (tag === 'script' && attrName === 'type') {
+    // Before `collapseAttributeWhitespace`: keep a whitespace-only value, as
+    // emptying it would make the script run
+    return trimWhitespace(attrValue.replace(/\s*;\s*/g, ';')) || attrValue;
+  }
+
   // Special spaces (no-break space, hair space, etc.) stay, for consistency
   // with `collapseWhitespace`
   if (options.collapseAttributeWhitespace && !collapseAttributeWhitespaceExempt.has(attrName) && !(attrName === 'value' && valueWhitespaceExemptElements.has(tag)) && !isEventAttr) {
@@ -854,11 +860,6 @@ function cleanAttributeValue(tag, attrName, attrValue, options, attrs, minifyHTM
 
   if (options.customAttrCollapse && options.customAttrCollapse.test(attrNameOut)) {
     return trimWhitespace(attrValue.replace(/ ?[\n\r]+ ?/g, '').replace(/\s{2,}/g, options.conservativeCollapse ? ' ' : ''));
-  }
-
-  if (tag === 'script' && attrName === 'type') {
-    // Keep a whitespace-only value, as emptying it would make the script run
-    return trimWhitespace(attrValue.replace(/\s*;\s*/g, ';')) || attrValue;
   }
 
   if (isMediaQuery(tag, attrs, attrName)) {
