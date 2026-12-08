@@ -1795,6 +1795,12 @@ describe('HTML', () => {
     output = '<script>alert(1)</script>';
     assert.strictEqual(await minify(input, { removeDefaultTypeAttributes: true }), output);
 
+    // A whitespace-only `type` is not empty: the browser strips it to `""`, which is
+    // no JavaScript MIME type, so the script is a data block and does not run
+    input = '<script type=" ">alert(1)</script>';
+    assert.strictEqual(await minify(input, { removeDefaultTypeAttributes: false }), input);
+    assert.strictEqual(await minify(input, { removeDefaultTypeAttributes: true }), input);
+
     input = '<script type="text/vbscript">MsgBox("foo bar")</script>';
     output = '<script type="text/vbscript">MsgBox("foo bar")</script>';
     assert.strictEqual(await minify(input, { removeDefaultTypeAttributes: true }), output);

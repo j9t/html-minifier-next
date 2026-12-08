@@ -295,8 +295,11 @@ function isAttributeRedundant(tag, attrName, attrValue, attrs, options) {
 }
 
 function isScriptTypeAttribute(attrValue = '') {
+  // Only an empty `type` means JavaScript: browsers strip a whitespace-only value
+  // to `""`, which matches no MIME type, so that script is a data block
+  if (attrValue === '') return true;
   attrValue = trimWhitespace(attrValue.split(/;/, 2)[0] ?? '').toLowerCase();
-  return attrValue === '' || executableScriptsMimetypes.has(attrValue);
+  return executableScriptsMimetypes.has(attrValue);
 }
 
 function keepScriptTypeAttribute(attrValue = '') {
@@ -854,7 +857,8 @@ function cleanAttributeValue(tag, attrName, attrValue, options, attrs, minifyHTM
   }
 
   if (tag === 'script' && attrName === 'type') {
-    return trimWhitespace(attrValue.replace(/\s*;\s*/g, ';'));
+    // Keep a whitespace-only value, as emptying it would make the script run
+    return trimWhitespace(attrValue.replace(/\s*;\s*/g, ';')) || attrValue;
   }
 
   if (isMediaQuery(tag, attrs, attrName)) {

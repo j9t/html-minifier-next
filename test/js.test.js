@@ -125,6 +125,10 @@ describe('JS', () => {
     output = '<script type="application/javascript">function f(){return 1}</script>';
     assert.strictEqual(await minify(input, { minifyJS: true }), output);
 
+    // Whitespace-only `type`: a data block, not JavaScript
+    input = '<script type=" ">function f(){  return 1  }</script>';
+    assert.strictEqual(await minify(input, { minifyJS: true }), input);
+
     input = '<script type="boo">function f(){  return 1  }</script>';
     assert.strictEqual(await minify(input, { minifyJS: true }), input);
 
