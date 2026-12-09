@@ -3,11 +3,12 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width">
+		<meta http-equiv="refresh" content="0; url=https://htmlminifier.org/">
 		<title>HTML Minifier Next · Web demo of the highly effective, super-configurable, well-tested web page minifier</title>
 		<link rel="stylesheet" href="./default.css">
 	</head>
 	<body>
-		<h1>HTML Minifier Next <span id="minifier-version"></span></h1>
+		<h1>HTML Minifier Next <span id="minifier-version"></span> <small>⚠️ deprecated: use <a href="https://htmlminifier.org/">HTML Minifier</a> instead</small></h1>
 		<main x-data="minifier" x-cloak>
 			<div class="workspace">
 				<textarea rows="10" cols="40" id="input" x-ref="input" x-model="input" x-show="!inputMarked" @focus="editingInput = true" @blur="showInputView()" aria-label="Markup to minify"></textarea>

@@ -4,6 +4,12 @@ As of version 2.0.0, all notable changes to HTML Minifier Next (HMN) are documen
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.4] - 2026-12-09
+
+### Deprecated
+
+* Sunset package: HTML Minifier Next is continued as [HTML Minifier](https://www.npmjs.com/package/html-minifier) ([source](https://github.com/j9t/html-minifier), [guidance to switch](https://meiert.com/blog/html-minifier-next-to-html-minifier/))
+
 ## [9.1.3] - 2026-12-01
 
 ### Fixed
